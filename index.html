@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond the Horizon</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="underwater-overlay" class="hidden"></div>
+  <div id="damage-vignette" class="hidden"></div>
+
+  <div id="hud" class="hidden">
+    <div id="crosshair"></div>
+    <div id="quest-tracker">
+      <div id="quest-title"></div>
+      <div id="quest-objective"></div>
+    </div>
+    <div id="interact-prompt" class="hidden"></div>
+    <div id="toasts"></div>
+    <div id="vitals">
+      <div class="bar-label">Leben</div>
+      <div class="bar"><div id="health-fill" class="fill health"></div></div>
+      <div class="bar-label">Ausdauer</div>
+      <div class="bar"><div id="stamina-fill" class="fill stamina"></div></div>
+      <div id="hint">Tab: Inventar &nbsp; F: Heiltrank &nbsp; E: Interagieren</div>
+    </div>
+  </div>
+
+  <div id="inventory-panel" class="panel hidden">
+    <h2>Inventar</h2>
+    <div class="panel-columns">
+      <div>
+        <h3>Gegenstände</h3>
+        <ul id="item-list"></ul>
+      </div>
+      <div>
+        <h3>Crafting</h3>
+        <ul id="recipe-list"></ul>
+      </div>
+    </div>
+    <p class="panel-close">Tab oder Esc zum Schließen</p>
+  </div>
+
+  <div id="main-menu" class="overlay">
+    <div class="menu-box">
+      <h1>Beyond the Horizon</h1>
+      <p class="subtitle">Eine offene Welt. Ein Artefakt. Dein Weg.</p>
+      <button id="btn-new">Neues Spiel</button>
+      <button id="btn-continue" class="hidden">Fortsetzen</button>
+      <div class="controls">
+        <h3>Steuerung</h3>
+        <table>
+          <tr><td>W A S D</td><td>Bewegen</td></tr>
+          <tr><td>Maus</td><td>Kamera</td></tr>
+          <tr><td>Shift</td><td>Laufen (Ausdauer)</td></tr>
+          <tr><td>Leertaste</td><td>Springen / Hochschwimmen</td></tr>
+          <tr><td>Strg</td><td>Tauchen</td></tr>
+          <tr><td>Linksklick</td><td>Angreifen</td></tr>
+          <tr><td>Rechtsklick</td><td>Blocken</td></tr>
+          <tr><td>Q</td><td>Ausweichen</td></tr>
+          <tr><td>E</td><td>Interagieren / Sammeln / Rast</td></tr>
+          <tr><td>F</td><td>Heiltrank trinken</td></tr>
+          <tr><td>Tab</td><td>Inventar &amp; Crafting</td></tr>
+          <tr><td>Esc</td><td>Pause</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause-menu" class="overlay hidden">
+    <div class="menu-box">
+      <h1>Pause</h1>
+      <button id="btn-resume">Weiterspielen</button>
+      <button id="btn-quit" class="secondary">Zum Hauptmenü</button>
+    </div>
+  </div>
+
+  <div id="death-screen" class="overlay hidden">
+    <div class="menu-box">
+      <h1 class="danger">Du bist gestorben …</h1>
+      <p>Die Wildnis nimmt dich zurück. Aber dein letzter Speicherpunkt ruft.</p>
+      <button id="btn-respawn">Am Speicherpunkt erwachen</button>
+    </div>
+  </div>
+
+  <div id="victory-screen" class="overlay hidden">
+    <div class="menu-box">
+      <h1>Das Artefakt ist dein</h1>
+      <p>Du hast die erste Region von Beyond the Horizon erobert. Die Welt ist größer …</p>
+      <button id="btn-keep-playing">Weiterspielen</button>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
