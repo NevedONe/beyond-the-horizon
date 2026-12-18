@@ -2,16 +2,19 @@
 
 Ein tatsächlich spielbares 3D-Open-World-Abenteuerspiel im Browser (Three.js/WebGL, ohne Build-Schritt, komplett offline nach dem Klonen).
 
-## Starten
+## Starten (einfachste Variante)
 
-Ein lokaler Webserver ist nötig (ES-Module funktionieren nicht per `file://`):
+1. Code von GitHub als ZIP herunterladen und entpacken.
+2. **index.html per Doppelklick** im Browser öffnen → *Neues Spiel*.
+
+Kein Server, keine Installation nötig. `bundle.js` und der Ordner `css/` müssen dabei neben `index.html` bleiben.
+
+### Für Entwickler: Bundle neu bauen / lokaler Server
 
 ```bash
+npx esbuild js/main.js --bundle --format=iife --minify --alias:three=./vendor/three.module.js --outfile=bundle.js
 python3 -m http.server 8000
-# oder: npx serve .
 ```
-
-Dann **http://localhost:8000** im Browser öffnen → *Neues Spiel*.
 
 ## Enthaltene Region (erste spielbare Version)
 
@@ -55,6 +58,7 @@ js/items.js         Items, Inventar, Crafting-Rezepte
 js/quests.js        Quest-Kette
 js/ui.js            HUD, Inventar-Fenster, Menüs
 vendor/three.module.js  Three.js r160 (lokal, offline-fähig)
+bundle.js               Fertiges Bundle (esbuild) für den Doppelklick-Start
 ```
 
 ## Roadmap (geplant für weitere Regionen)
